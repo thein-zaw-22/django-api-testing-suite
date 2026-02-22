@@ -1,0 +1,14 @@
+{
+  "name": "django-api-testing-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo-ready Django API + Postman/Newman automation suite",
+  "scripts": {
+    "test:api": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --reporters cli,htmlextra,junit --reporter-htmlextra-export reports/report.html --reporter-junit-export reports/junit.xml",
+    "test:api:ci": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit.xml"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

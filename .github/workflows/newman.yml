@@ -1,0 +1,66 @@
+name: API Tests (Newman)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Prepare env
+        run: cp .env.example .env
+
+      - name: Build and start Docker services
+        run: docker compose up --build -d
+
+      - name: Wait for API health endpoint
+        run: |
+          for i in {1..60}; do
+            if curl -sf http://localhost:8000/api/health > /dev/null; then
+              echo "API is healthy"
+              exit 0
+            fi
+            echo "Waiting for API..."
+            sleep 2
+          done
+          echo "API did not become healthy in time"
+          docker compose logs
+          exit 1
+
+      - name: Ensure demo user and seed data
+        run: |
+          docker compose exec -T web python manage.py create_demo_user
+          docker compose exec -T web python manage.py seed_data
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install Newman and reporters
+        run: npm install --no-audit --no-fund
+
+      - name: Run API tests with Newman
+        run: |
+          mkdir -p reports
+          npm run test:api
+
+      - name: Upload Newman reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: newman-reports
+          path: reports/
+
+      - name: Docker logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Shutdown Docker
+        if: always()
+        run: docker compose down
