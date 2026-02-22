@@ -1,6 +1,6 @@
-# Django API Testing Suite (Demo Ready)
+# Django API Testing Suite
 
-A complete demo repository for QA/SDET API testing.
+A complete repository for API testing with Django, DRF, Postman, and Newman.
 
 This project includes:
 - Django + Django REST Framework API
@@ -27,7 +27,7 @@ This project includes:
 
 Note: DRF `3.16.1` supports Django through `5.2`, so this project intentionally stays on Django `5.2.x` for compatibility.
 
-## 1) What this demo is
+## 1) Project overview
 
 A practical API testing lab that demonstrates:
 - API implementation basics
@@ -278,17 +278,17 @@ docker compose exec web python manage.py create_demo_user
 docker compose exec web python manage.py seed_data
 ```
 
-## 8) What this demo proves (QA skill mapping)
+## 8) What this project covers
 
-- Test design: happy path + negative + auth + boundary checks
-- Auth/token handling: login, refresh, bearer enforcement
-- Chaining/state: capture token and resource id between requests
-- Automation: Newman CLI execution
-- CI: pipeline enforcement on every push/PR
-- Reporting: human-readable HTML + machine-readable JUnit
-- Debugging/risk-based testing: quick pinpoint via status/contract/perf/security checks
+- Test scenarios: happy path, negative, auth, and boundary checks
+- Auth/token flow: login, refresh, and bearer enforcement
+- Request chaining/state: capture token and product id across requests
+- Automation: Newman CLI execution for repeatable runs
+- CI: pipeline execution on every push and pull request
+- Reporting: HTML report for humans and JUnit XML for CI tools
+- Troubleshooting focus: quick pinpoint via status, contract, performance, and security checks
 
-## QA Learning Notes
+## API Testing Notes
 
 ### Why test status/body/contract/performance
 - Status code validates protocol-level behavior (success/failure classification).
