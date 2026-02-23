@@ -1,0 +1,7 @@
+[
+  { "name": "Data Product A", "price": 10.5 },
+  { "name": "Data Product B", "price": 24.99 },
+  { "name": "Data Product C", "price": 0 },
+  { "name": "Data Product D", "price": 199.95 },
+  { "name": "Data Product E", "price": 7.75 }
+]

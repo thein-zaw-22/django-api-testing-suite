@@ -731,21 +731,38 @@
                   "});",
                   "",
                   "var data = pm.response.json();",
+                  "var isoDatePattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/;",
+                  "",
+                  "function isValidPrice(value) {",
+                  "  if (typeof value === 'number') {",
+                  "    return !isNaN(value) && value >= 0;",
+                  "  }",
+                  "  if (typeof value === 'string') {",
+                  "    return /^\\d+(\\.\\d{1,2})?$/.test(value) && Number(value) >= 0;",
+                  "  }",
+                  "  return false;",
+                  "}",
+                  "",
                   "pm.test('Array contract', function () {",
                   "  pm.expect(data).to.be.an('array');",
                   "});",
                   "",
                   "if (data.length > 0) {",
-                  "  const p = data[0];",
-                  "  pm.test('Product object contract', function () {",
-                  "    pm.expect(p).to.have.property('id');",
-                  "    pm.expect(p).to.have.property('name');",
-                  "    pm.expect(p).to.have.property('price');",
-                  "    pm.expect(p).to.have.property('created_at');",
-                  "    pm.expect(p.id).to.be.a('number');",
-                  "    pm.expect(p.name).to.be.a('string');",
-                  "    pm.expect(Number(p.price)).to.be.a('number');",
-                  "    pm.expect(p.created_at).to.be.a('string');",
+                  "  pm.test('Each product matches contract', function () {",
+                  "    data.forEach(function (p, idx) {",
+                  "      pm.expect(p, 'Product should be object at index ' + idx).to.be.an('object');",
+                  "      pm.expect(p).to.have.property('id');",
+                  "      pm.expect(p).to.have.property('name');",
+                  "      pm.expect(p).to.have.property('price');",
+                  "      pm.expect(p).to.have.property('created_at');",
+                  "      pm.expect(p.id, 'id should be integer').to.be.a('number');",
+                  "      pm.expect(Number.isInteger(p.id), 'id should be integer').to.eql(true);",
+                  "      pm.expect(p.name, 'name should be string').to.be.a('string');",
+                  "      pm.expect(p.name.trim().length, 'name length should be >= 2').to.be.at.least(2);",
+                  "      pm.expect(isValidPrice(p.price), 'price should be numeric and >= 0').to.eql(true);",
+                  "      pm.expect(p.created_at, 'created_at should be ISO date').to.be.a('string');",
+                  "      pm.expect(isoDatePattern.test(p.created_at), 'created_at should match ISO pattern').to.eql(true);",
+                  "    });",
                   "  });",
                   "} else {",
                   "  pm.test('No products is acceptable for this check', function () {",
@@ -789,9 +806,67 @@
                   "  pm.response.to.have.status(404);",
                   "});",
                   "var json = pm.response.json();",
-                  "pm.test('Error object contract', function () {",
-                  "  pm.expect(json).to.have.property('detail');",
-                  "  pm.expect(json.detail).to.be.a('string');",
+                  "function hasFieldErrorArray(obj) {",
+                  "  return Object.keys(obj).some(function (key) {",
+                  "    return Array.isArray(obj[key]) && obj[key].every(function (v) { return typeof v === 'string'; });",
+                  "  });",
+                  "}",
+                  "pm.test('Error object contract (detail OR field arrays)', function () {",
+                  "  pm.expect(json).to.be.an('object');",
+                  "  pm.expect(typeof json.detail === 'string' || hasFieldErrorArray(json)).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error contract (400 validation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "function hasFieldErrorArray(obj) {",
+                  "  return Object.keys(obj).some(function (key) {",
+                  "    return Array.isArray(obj[key]) && obj[key].every(function (v) { return typeof v === 'string'; });",
+                  "  });",
+                  "}",
+                  "pm.test('Validation error contract (detail OR field arrays)', function () {",
+                  "  pm.expect(json).to.be.an('object');",
+                  "  pm.expect(typeof json.detail === 'string' || hasFieldErrorArray(json)).to.eql(true);",
                   "});"
                 ]
               }
@@ -803,6 +878,49 @@
     {
       "name": "G) Performance Smoke (response time assertions)",
       "item": [
+        {
+          "name": "POST Login for performance smoke",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo\",\n  \"password\": \"demo123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.environment.set('accessToken', json.access);",
+                  "pm.environment.set('refreshToken', json.refresh);"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "Health under 500ms",
           "request": {
@@ -869,6 +987,120 @@
                   "pm.test('Products response time < 1000ms', function () {",
                   "  pm.expect(pm.response.responseTime).to.be.below(1000);",
                   "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H) Data-Driven (Collection Runner)",
+      "item": [
+        {
+          "name": "POST Login for data-driven",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"demo\",\n  \"password\": \"demo123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.environment.set('accessToken', json.access);",
+                  "pm.environment.set('refreshToken', json.refresh);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Create product from data file",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"price\": {{price}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201 (iteration ' + pm.info.iteration + ')', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test('Created data-driven product shape', function () {",
+                  "  pm.expect(json.id).to.be.a('number');",
+                  "  pm.expect(json.name).to.eql(pm.iterationData.get('name'));",
+                  "  pm.expect(Number(json.price)).to.eql(Number(pm.iterationData.get('price')));",
+                  "  pm.expect(json.created_at).to.be.a('string');",
+                  "});",
+                  "pm.test('Response time < 1000ms', function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "var createdIdsRaw = pm.environment.get('createdIds');",
+                  "var createdIds = [];",
+                  "if (createdIdsRaw) {",
+                  "  try {",
+                  "    createdIds = JSON.parse(createdIdsRaw);",
+                  "  } catch (e) {",
+                  "    createdIds = [];",
+                  "  }",
+                  "}",
+                  "createdIds.push(json.id);",
+                  "pm.environment.set('createdIds', JSON.stringify(createdIds));",
+                  "pm.environment.set('lastCreatedProductId', String(json.id));"
                 ]
               }
             }

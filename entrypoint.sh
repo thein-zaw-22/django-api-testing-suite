@@ -9,6 +9,9 @@ done
 echo "PostgreSQL is up. Running migrations..."
 python manage.py migrate --noinput
 
+echo "Ensuring admin user exists..."
+python manage.py create_admin_user
+
 echo "Ensuring demo user exists..."
 python manage.py create_demo_user
 

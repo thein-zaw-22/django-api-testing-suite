@@ -17,6 +17,7 @@ services:
       retries: 10
 
   web:
+    image: django-api-testing-suite-web:latest
     build: .
     container_name: demo_web
     command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]

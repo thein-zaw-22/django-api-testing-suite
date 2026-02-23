@@ -19,3 +19,5 @@ build/
 *.egg-info/
 reports/*
 !reports/.gitkeep
+output/playwright/*
+!output/playwright/.gitkeep

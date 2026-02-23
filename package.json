@@ -2,12 +2,20 @@
   "name": "django-api-testing-suite",
   "version": "1.0.0",
   "private": true,
-  "description": "Demo-ready Django API + Postman/Newman automation suite",
+  "description": "Django API + Postman/Newman automation suite",
   "scripts": {
-    "test:api": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --reporters cli,htmlextra,junit --reporter-htmlextra-export reports/report.html --reporter-junit-export reports/junit.xml",
-    "test:api:ci": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --reporters cli,junit --reporter-junit-export reports/junit.xml"
+    "test:api": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"A) Health\" --folder \"B) Auth\" --folder \"C) Products - Happy Path\" --folder \"D) Products - Negative\" --folder \"E) Security Basics (auth checks)\" --folder \"F) Contract Checks (schema-like checks using JS)\" --folder \"G) Performance Smoke (response time assertions)\" --reporters cli,htmlextra,junit --reporter-htmlextra-export reports/report.html --reporter-junit-export reports/junit.xml",
+    "test:api:ci": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"A) Health\" --folder \"B) Auth\" --folder \"C) Products - Happy Path\" --folder \"D) Products - Negative\" --folder \"E) Security Basics (auth checks)\" --folder \"F) Contract Checks (schema-like checks using JS)\" --folder \"G) Performance Smoke (response time assertions)\" --reporters cli,junit --reporter-junit-export reports/junit.xml",
+    "test:api:data": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"H) Data-Driven (Collection Runner)\" -d postman/data/products.json --reporters cli,htmlextra --reporter-htmlextra-export reports/data-driven-report.html",
+    "test:api:load": "./newman/run_load_smoke.sh 10 300",
+    "e2e:admin": "playwright test tests/e2e/admin.spec.js",
+    "e2e:admin:headed": "playwright test tests/e2e/admin.spec.js --headed",
+    "e2e:admin:ui": "playwright test tests/e2e/admin.spec.js --ui",
+    "e2e:admin:debug": "PWDEBUG=1 playwright test tests/e2e/admin.spec.js --headed",
+    "e2e:report": "playwright show-report output/playwright/html-report"
   },
   "devDependencies": {
+    "@playwright/test": "^1.54.2",
     "newman": "^6.2.1",
     "newman-reporter-htmlextra": "^1.23.1"
   }
