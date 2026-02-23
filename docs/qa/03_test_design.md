@@ -12,6 +12,7 @@
 - Add response-time smoke checks
 - Use data-driven iteration for create API
 - Use Playwright E2E (JavaScript) with Page Object Model (POM)
+- Use Locust for multi-user API performance flow
 
 ## Scenario List
 - Health returns 200 and `status=ok`
@@ -30,6 +31,7 @@
 - Unit serializer validation checks pass
 - Integration auth + DB + CRUD flow passes
 - Admin UI E2E passes (dashboard, product CRUD, user search)
+- Locust run passes configured failure-ratio threshold
 
 ## Key Assertions
 - Status code assertion
@@ -40,6 +42,7 @@
 - Contract assertion
 - Documentation endpoint reachability assertion
 - Admin UI flow assertion
+- Load run failure-ratio threshold assertion
 
 ## Contract Rules
 ### Product Contract
@@ -72,10 +75,28 @@
   - Use CSS/XPath only where needed
   - Use filtered table row locators for stable selection
 
+## Locust Performance Design
+- File: `performance/locustfile.py`
+- User model: authenticated API user
+- Weighted tasks:
+  - health
+  - products list
+  - create/patch/delete product flow
+- Token handling:
+  - login on start
+  - refresh on 401
+- Runner: `performance/run_locust.sh`
+- Output:
+  - HTML summary report
+  - CSV stats history
+- Gate:
+  - fail when aggregated failure ratio is above threshold
+
 ## Automation Design
 - Baseline run uses Postman folders A-G
 - Data-driven run uses folder H only
 - Load smoke script runs folder G for N iterations
-- Load script fails when average response time > threshold
+- Load smoke script fails when average response time > threshold
 - Pytest run covers unit, functional, integration
 - Playwright run covers admin UI E2E via POM
+- Locust run covers API load and failure-ratio gate

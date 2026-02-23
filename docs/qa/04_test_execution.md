@@ -19,6 +19,7 @@
 - [x] Pytest dependencies installed
 - [x] Newman dependencies installed
 - [x] Playwright browser installed
+- [x] Locust installed
 
 ## Execution Log
 
@@ -65,7 +66,7 @@ Result:
 - Failed: 0
 - Status: PASS
 
-### Run 5: Load smoke
+### Run 5: Load smoke (Newman)
 Command:
 ```bash
 npm run test:api:load
@@ -79,6 +80,18 @@ Result:
 - Failed: 0
 - Status: PASS
 
+### Run 6: Performance run (Locust)
+Command:
+```bash
+npm run test:perf:locust:quick
+```
+Result:
+- Virtual users: 5
+- Spawn rate: 2/sec
+- Duration: 20s
+- Failure ratio threshold: 10%
+- Status: PASS
+
 ## Evidence Files
 - `reports/report.html`
 - `reports/junit.xml`
@@ -86,6 +99,10 @@ Result:
 - `reports/load_smoke.json`
 - `reports/coverage.xml`
 - `reports/pytest-report.html`
+- `reports/locust-report.html`
+- `reports/locust_stats.csv`
+- `reports/locust_stats_history.csv`
+- `reports/locust_failures.csv`
 - `output/playwright/html-report/`
 - `output/playwright/test-results/`
 

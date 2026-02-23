@@ -12,7 +12,8 @@ Overall result: **PASS**
 - Auth/security checks
 - Contract checks
 - Data-driven tests
-- Performance smoke tests
+- Performance smoke tests (Newman)
+- Performance tests (Locust)
 - API docs endpoint checks (schema/swagger/redoc)
 - Admin UI E2E checks with Playwright (JavaScript + POM)
 - CI automation and reporting
@@ -37,13 +38,19 @@ Overall result: **PASS**
 - Assertions: 20
 - Failures: 0
 
-### Load Smoke
+### Load Smoke (Newman)
 - Iterations: 10
 - Requests: 30
 - Assertions: 50
 - Average response time: 48.53ms
 - Threshold: 300ms
 - Failures: 0
+
+### Performance Run (Locust)
+- User model: authenticated API user
+- Main paths: health, product list, create/patch/delete
+- Output: HTML + CSV stats
+- Pass condition: failure ratio <= threshold
 
 ## Quality Status
 - Functional quality: Good
@@ -52,6 +59,7 @@ Overall result: **PASS**
 - CI readiness: Good
 - API documentation availability: Good
 - Admin UI E2E coverage: Good
+- Performance baseline visibility: Good
 
 ## Residual Risks
 - Response-time values can change by machine load
@@ -64,6 +72,7 @@ Overall result: **PASS**
 3. Add scheduled trend run for performance.
 4. Add schema change gate for OpenAPI diff in CI.
 5. Add nightly Playwright run with video retention policy.
+6. Add scheduled Locust run for trend charting.
 
 ## Final QA Decision
 Approved for demo and continuous CI testing.

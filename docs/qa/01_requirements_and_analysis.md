@@ -18,11 +18,12 @@ Build a stable API testing project that works in local and CI.
 - Postman and Newman automation
 - Pytest automation (unit, functional, integration)
 - Playwright E2E for Django Admin UI (JavaScript + POM)
+- Locust performance testing for API load
 - CI run on push and pull request
 
 ## Out of Scope
 - UI visual regression testing
-- Heavy load/stress testing
+- Heavy stress testing at production scale
 - Full penetration testing
 
 ## Main Requirements
@@ -42,6 +43,7 @@ Build a stable API testing project that works in local and CI.
 - HTML + JUnit reports
 - Pytest HTML + coverage reports
 - Playwright HTML report and failure artifacts
+- Locust HTML + CSV performance reports
 - Response-time smoke checks
 - Load smoke with fail threshold
 
@@ -51,7 +53,7 @@ Build a stable API testing project that works in local and CI.
   - Seed/setup commands are repeatable
   - API contracts are clear
   - Swagger/ReDoc provide fast endpoint visibility
-  - Newman, pytest, and Playwright reports provide evidence
+  - Newman, pytest, Playwright, and Locust reports provide evidence
 
 ## Risks
 - Missing auth setup in isolated folder runs
@@ -62,7 +64,7 @@ Build a stable API testing project that works in local and CI.
 ## Mitigation
 - Add folder-level login where needed
 - Keep data-driven tests in separate folder
-- Use configurable threshold for load smoke
+- Use configurable threshold for load smoke and locust checks
 - Use POM and semantic selectors for Playwright
 - Keep CI logs and report artifacts
 
@@ -75,4 +77,5 @@ Build a stable API testing project that works in local and CI.
 - Backend/unit/integration requirement -> pytest suite in `tests/`
 - API documentation requirement -> `/api/schema/`, `/api/docs/swagger/`, `/api/docs/redoc/`
 - Admin UI E2E requirement -> Playwright JS POM in `tests/e2e/`
+- API performance requirement -> Locust in `performance/locustfile.py`
 - CI/report requirement -> workflow + reports

@@ -15,6 +15,7 @@ This repository is for API testing with Django, DRF, Postman, and Newman.
 - Load smoke script with threshold check
 - Pytest test suite (unit, functional, integration)
 - Playwright E2E tests for Django Admin UI
+- Locust performance testing for API load
 
 ## Current versions
 - Python: `3.14.3` (`python:3.14.3-slim`)
@@ -358,7 +359,41 @@ Playwright artifacts:
 - `output/playwright/html-report/`
 - `output/playwright/test-results/`
 
-## 8) CI pipeline (GitHub Actions)
+## 8) Run Locust performance test
+
+Quick run:
+```bash
+npm run test:perf:locust:quick
+```
+
+Standard run:
+```bash
+npm run test:perf:locust
+```
+
+Direct command (custom values):
+```bash
+docker compose exec -T web ./performance/run_locust.sh 20 5 1m http://localhost:8000 0.05
+```
+
+Arguments:
+1. users
+2. spawn rate
+3. run time
+4. host
+5. failure-ratio threshold
+
+Locust files:
+- `performance/locustfile.py`
+- `performance/run_locust.sh`
+
+Locust reports:
+- `reports/locust-report.html`
+- `reports/locust_stats.csv`
+- `reports/locust_stats_history.csv`
+- `reports/locust_failures.csv`
+
+## 9) CI pipeline (GitHub Actions)
 
 Workflow file:
 - `.github/workflows/newman.yml`
@@ -383,7 +418,7 @@ CI flow:
 13. Print Docker logs on failure
 14. Shutdown containers
 
-## 9) Troubleshooting
+## 10) Troubleshooting
 
 ### Port 8000 already used
 - Stop that process or change port mapping in `docker-compose.yml`.
@@ -410,13 +445,14 @@ docker compose exec web python manage.py create_demo_user
 docker compose exec web python manage.py seed_data
 ```
 
-## 10) What this project covers
+## 11) What this project covers
 - Functional API test design
 - Negative testing and error validation
 - Auth/token workflow testing
 - Contract testing
 - Data-driven testing
 - Smoke performance checks
+- API load testing with Locust
 - Admin UI E2E with Playwright
 - Newman automation
 - CI integration and reporting
@@ -466,6 +502,9 @@ repo-root/
   newman/
     run_newman.sh
     run_load_smoke.sh
+  performance/
+    locustfile.py
+    run_locust.sh
   tests/e2e/
     global-setup.js
     admin.spec.js

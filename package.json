@@ -12,7 +12,9 @@
     "e2e:admin:headed": "playwright test tests/e2e/admin.spec.js --headed",
     "e2e:admin:ui": "playwright test tests/e2e/admin.spec.js --ui",
     "e2e:admin:debug": "PWDEBUG=1 playwright test tests/e2e/admin.spec.js --headed",
-    "e2e:report": "playwright show-report output/playwright/html-report"
+    "e2e:report": "playwright show-report output/playwright/html-report",
+    "test:perf:locust": "docker compose exec -T web ./performance/run_locust.sh 20 5 1m http://localhost:8000 0.05",
+    "test:perf:locust:quick": "docker compose exec -T web ./performance/run_locust.sh 5 2 20s http://localhost:8000 0.10"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",

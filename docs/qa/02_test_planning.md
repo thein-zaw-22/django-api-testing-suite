@@ -11,6 +11,7 @@
 - Validate response contracts
 - Validate smoke performance
 - Validate admin UI user/product flows with Playwright E2E
+- Validate API load behavior with Locust
 - Run tests automatically in CI
 
 ## Test Types
@@ -23,11 +24,12 @@
 - Performance smoke testing
 - Integration testing (pytest)
 - E2E UI testing (Playwright JavaScript + POM)
+- Performance/load testing (Locust)
 
 ## Environment
 - Local: Docker Compose (`web`, `db`)
 - CI: GitHub Actions (Ubuntu runner)
-- Tools: Postman, Newman, Pytest, Playwright
+- Tools: Postman, Newman, Pytest, Playwright, Locust
 
 ## Entry Criteria
 - `.env` is ready
@@ -36,6 +38,7 @@
 - Newman dependencies installed
 - Pytest dependencies installed
 - Playwright browser installed
+- Locust installed
 
 ## Exit Criteria
 - `docker compose exec web pytest -q` passes
@@ -43,6 +46,7 @@
 - `npm run test:api` passes
 - `npm run test:api:data` passes
 - `npm run test:api:load` passes
+- `npm run test:perf:locust:quick` passes
 - Reports are generated
 
 ## Deliverables
@@ -51,6 +55,7 @@
 - Newman scripts
 - pytest suite and pytest config
 - Playwright JS POM suite
+- Locust performance script and runner
 - HTML/JUnit/load/coverage reports
 - QA documentation set
 
@@ -60,14 +65,15 @@
 3. Run Playwright admin E2E suite
 4. Run baseline Newman suite (A-G)
 5. Run data-driven suite (H)
-6. Run load smoke
-7. Review reports
-8. Log findings and final status
+6. Run load smoke (Newman)
+7. Run Locust performance test
+8. Review reports
+9. Log findings and final status
 
 ## Severity Levels
 - Critical: service down, auth bypass
 - High: wrong status code, broken contract, blocked admin flow
-- Medium: flaky tests, inconsistent behavior
+- Medium: flaky tests, inconsistent behavior, high API failure ratio in load run
 - Low: docs/report formatting issue
 
 ## Risks and Backup Plan
