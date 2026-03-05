@@ -403,6 +403,11 @@ Direct command (custom values):
 docker compose exec -T web ./performance/run_locust.sh 20 5 1m http://localhost:8000 0.05
 ```
 
+Locust UI mode (open `http://localhost:8089`):
+```bash
+docker compose exec web locust -f performance/locustfile.py --host http://localhost:8000 --web-port 8089
+```
+
 Arguments:
 1. users
 2. spawn rate
