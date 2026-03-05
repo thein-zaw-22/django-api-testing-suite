@@ -206,6 +206,7 @@ How QA can use it:
 Files:
 - `postman/demo_api.postman_collection.json`
 - `postman/local.postman_environment.json`
+- `postman/data/products.csv`
 - `postman/data/products.json`
 
 Environment variables:
@@ -215,6 +216,7 @@ Environment variables:
 - `productId`
 - `createdIds`
 - `lastCreatedProductId`
+- `importedNames`
 
 Folders:
 - A) Health
@@ -230,6 +232,7 @@ Chaining and state:
 - Login stores `accessToken` and `refreshToken`
 - Create product stores `productId`
 - Data-driven folder appends IDs to `createdIds`
+- CSV import/download flow verifies each created product can be downloaded by ID
 
 Contract checks (no external JS library):
 - Product contract:
@@ -258,6 +261,21 @@ Run data-driven suite (folder H):
 npm run test:api:data
 ```
 
+Run data-driven suite with JSON file:
+```bash
+npm run test:api:data:json
+```
+
+Run data-driven suite with 2 concurrent users:
+```bash
+npm run test:api:data:concurrent
+```
+
+Run with custom concurrent users:
+```bash
+./newman/run_data_concurrent.sh 2
+```
+
 Run load smoke (10 iterations, fail if avg > 300ms):
 ```bash
 npm run test:api:load
@@ -278,6 +296,10 @@ Reports:
 - `reports/report.html`
 - `reports/junit.xml`
 - `reports/data-driven-report.html`
+- `reports/data-driven-user1.html`
+- `reports/data-driven-user2.html`
+- `reports/data-driven-user1.xml`
+- `reports/data-driven-user2.xml`
 - `reports/load_smoke.json`
 - `reports/coverage.xml`
 - `reports/pytest-report.html`
@@ -371,6 +393,11 @@ Standard run:
 npm run test:perf:locust
 ```
 
+CSV import/download feature run with 2 concurrent users:
+```bash
+npm run test:perf:locust:data:2
+```
+
 Direct command (custom values):
 ```bash
 docker compose exec -T web ./performance/run_locust.sh 20 5 1m http://localhost:8000 0.05
@@ -386,6 +413,7 @@ Arguments:
 Locust files:
 - `performance/locustfile.py`
 - `performance/run_locust.sh`
+- `postman/data/products.csv` (shared test data source)
 
 Locust reports:
 - `reports/locust-report.html`
@@ -498,9 +526,11 @@ repo-root/
     demo_api.postman_collection.json
     local.postman_environment.json
     data/
+      products.csv
       products.json
   newman/
     run_newman.sh
+    run_data_concurrent.sh
     run_load_smoke.sh
   performance/
     locustfile.py

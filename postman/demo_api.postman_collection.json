@@ -1100,7 +1100,64 @@
                   "}",
                   "createdIds.push(json.id);",
                   "pm.environment.set('createdIds', JSON.stringify(createdIds));",
-                  "pm.environment.set('lastCreatedProductId', String(json.id));"
+                  "pm.environment.set('lastCreatedProductId', String(json.id));",
+                  "",
+                  "var importedNamesRaw = pm.environment.get('importedNames');",
+                  "var importedNames = [];",
+                  "if (importedNamesRaw) {",
+                  "  try {",
+                  "    importedNames = JSON.parse(importedNamesRaw);",
+                  "  } catch (e) {",
+                  "    importedNames = [];",
+                  "  }",
+                  "}",
+                  "importedNames.push(pm.iterationData.get('name'));",
+                  "pm.environment.set('importedNames', JSON.stringify(importedNames));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Download imported product by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{lastCreatedProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{lastCreatedProductId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Downloaded product 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "var json = pm.response.json();",
+                  "pm.test('Downloaded product matches data row', function () {",
+                  "  pm.expect(json.id).to.eql(Number(pm.environment.get('lastCreatedProductId')));",
+                  "  pm.expect(json.name).to.eql(pm.iterationData.get('name'));",
+                  "  pm.expect(Number(json.price)).to.eql(Number(pm.iterationData.get('price')));",
+                  "});",
+                  "pm.test('Downloaded response time < 1000ms', function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});"
                 ]
               }
             }

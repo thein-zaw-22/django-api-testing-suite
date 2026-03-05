@@ -6,7 +6,9 @@
   "scripts": {
     "test:api": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"A) Health\" --folder \"B) Auth\" --folder \"C) Products - Happy Path\" --folder \"D) Products - Negative\" --folder \"E) Security Basics (auth checks)\" --folder \"F) Contract Checks (schema-like checks using JS)\" --folder \"G) Performance Smoke (response time assertions)\" --reporters cli,htmlextra,junit --reporter-htmlextra-export reports/report.html --reporter-junit-export reports/junit.xml",
     "test:api:ci": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"A) Health\" --folder \"B) Auth\" --folder \"C) Products - Happy Path\" --folder \"D) Products - Negative\" --folder \"E) Security Basics (auth checks)\" --folder \"F) Contract Checks (schema-like checks using JS)\" --folder \"G) Performance Smoke (response time assertions)\" --reporters cli,junit --reporter-junit-export reports/junit.xml",
-    "test:api:data": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"H) Data-Driven (Collection Runner)\" -d postman/data/products.json --reporters cli,htmlextra --reporter-htmlextra-export reports/data-driven-report.html",
+    "test:api:data": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"H) Data-Driven (Collection Runner)\" -d postman/data/products.csv --reporters cli,htmlextra --reporter-htmlextra-export reports/data-driven-report.html",
+    "test:api:data:json": "newman run postman/demo_api.postman_collection.json -e postman/local.postman_environment.json --folder \"H) Data-Driven (Collection Runner)\" -d postman/data/products.json --reporters cli,htmlextra --reporter-htmlextra-export reports/data-driven-report.html",
+    "test:api:data:concurrent": "./newman/run_data_concurrent.sh 2",
     "test:api:load": "./newman/run_load_smoke.sh 10 300",
     "e2e:admin": "playwright test tests/e2e/admin.spec.js",
     "e2e:admin:headed": "playwright test tests/e2e/admin.spec.js --headed",
@@ -14,7 +16,8 @@
     "e2e:admin:debug": "PWDEBUG=1 playwright test tests/e2e/admin.spec.js --headed",
     "e2e:report": "playwright show-report output/playwright/html-report",
     "test:perf:locust": "docker compose exec -T web ./performance/run_locust.sh 20 5 1m http://localhost:8000 0.05",
-    "test:perf:locust:quick": "docker compose exec -T web ./performance/run_locust.sh 5 2 20s http://localhost:8000 0.10"
+    "test:perf:locust:quick": "docker compose exec -T web ./performance/run_locust.sh 5 2 20s http://localhost:8000 0.10",
+    "test:perf:locust:data:2": "docker compose exec -T web ./performance/run_locust.sh 2 2 30s http://localhost:8000 0.05"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2",

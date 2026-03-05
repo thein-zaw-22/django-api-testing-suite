@@ -1,8 +1,31 @@
 import os
 import random
 import time
+import csv
+from itertools import cycle
 
 from locust import HttpUser, between, task
+
+
+def _load_products_csv(path='postman/data/products.csv'):
+    rows = []
+    if not os.path.exists(path):
+        return rows
+    with open(path, newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if not row.get('name'):
+                continue
+            rows.append(
+                {
+                    'name': row.get('name', '').strip(),
+                    'price': float(row.get('price', 0) or 0),
+                }
+            )
+    return rows
+
+
+CSV_PRODUCTS = _load_products_csv()
 
 
 class APIUser(HttpUser):
@@ -14,6 +37,7 @@ class APIUser(HttpUser):
         self.access_token = None
         self.refresh_token = None
         self.created_product_ids = []
+        self.csv_product_iter = cycle(CSV_PRODUCTS) if CSV_PRODUCTS else None
         self._login()
 
     def _auth_headers(self):
@@ -105,6 +129,74 @@ class APIUser(HttpUser):
                 del_resp.success()
             else:
                 del_resp.failure(f'Delete failed: {del_resp.status_code}')
+
+    @task(3)
+    def products_csv_import_download(self):
+        if not self.csv_product_iter:
+            return
+
+        row = next(self.csv_product_iter)
+        headers = self._auth_headers()
+        product_name = f"{row['name']} {int(time.time() * 1000)}-{random.randint(100, 999)}"
+        price = round(float(row['price']), 2)
+
+        with self.client.post(
+            '/api/products',
+            json={'name': product_name, 'price': price},
+            headers=headers,
+            name='products_csv_create',
+            catch_response=True,
+        ) as create_resp:
+            if create_resp.status_code != 201:
+                if create_resp.status_code == 401:
+                    self._refresh()
+                create_resp.failure(f'CSV create failed: {create_resp.status_code}')
+                return
+            try:
+                created = create_resp.json()
+            except Exception:
+                create_resp.failure('CSV create response is not valid JSON')
+                return
+
+            product_id = created.get('id')
+            if not product_id:
+                create_resp.failure('CSV create response missing id')
+                return
+            self.created_product_ids.append(product_id)
+
+            if created.get('name') != product_name:
+                create_resp.failure('CSV create name mismatch')
+                return
+            if round(float(created.get('price', 0)), 2) != price:
+                create_resp.failure('CSV create price mismatch')
+                return
+            create_resp.success()
+
+        with self.client.get(
+            f'/api/products/{product_id}',
+            headers=self._auth_headers(),
+            name='products_csv_download',
+            catch_response=True,
+        ) as get_resp:
+            if get_resp.status_code != 200:
+                get_resp.failure(f'CSV download failed: {get_resp.status_code}')
+                return
+            try:
+                downloaded = get_resp.json()
+            except Exception:
+                get_resp.failure('CSV download response is not valid JSON')
+                return
+
+            if downloaded.get('id') != product_id:
+                get_resp.failure('CSV download id mismatch')
+                return
+            if downloaded.get('name') != product_name:
+                get_resp.failure('CSV download name mismatch')
+                return
+            if round(float(downloaded.get('price', 0)), 2) != price:
+                get_resp.failure('CSV download price mismatch')
+                return
+            get_resp.success()
 
     def on_stop(self):
         headers = self._auth_headers()
