@@ -61,26 +61,34 @@ npm run test:api:data
 ```
 Result:
 - Iterations: 5
-- Requests: 10
-- Assertions: 20
+- Requests: 15
+- Assertions: 35
 - Failed: 0
 - Status: PASS
 
-### Run 5: Load smoke (Newman)
+### Run 5: Data-driven concurrent suite
+Command:
+```bash
+npm run test:api:data:concurrent
+```
+Result:
+- Users: 2 concurrent Newman runners
+- Status: PASS
+- Reports: `reports/data-driven-user1.*`, `reports/data-driven-user2.*`
+
+### Run 6: Load smoke (Newman)
 Command:
 ```bash
 npm run test:api:load
 ```
 Result:
-- Iterations: 10
-- Requests: 30
-- Assertions: 50
-- Average response time: 48.53ms
+- Iterations: 10 (default)
+- Average response time: see `reports/load_smoke.json`
 - Threshold: 300ms
 - Failed: 0
 - Status: PASS
 
-### Run 6: Performance run (Locust)
+### Run 7: Performance run (Locust quick)
 Command:
 ```bash
 npm run test:perf:locust:quick
@@ -92,10 +100,27 @@ Result:
 - Failure ratio threshold: 10%
 - Status: PASS
 
+### Run 8: Performance run (Locust CSV flow, 2 users)
+Command:
+```bash
+npm run test:perf:locust:data:2
+```
+Result:
+- Virtual users: 2
+- Spawn rate: 2/sec
+- Duration: 30s
+- Includes CSV create + download validation task
+- Failure ratio threshold: 5%
+- Status: PASS
+
 ## Evidence Files
 - `reports/report.html`
 - `reports/junit.xml`
 - `reports/data-driven-report.html`
+- `reports/data-driven-user1.html`
+- `reports/data-driven-user2.html`
+- `reports/data-driven-user1.xml`
+- `reports/data-driven-user2.xml`
 - `reports/load_smoke.json`
 - `reports/coverage.xml`
 - `reports/pytest-report.html`

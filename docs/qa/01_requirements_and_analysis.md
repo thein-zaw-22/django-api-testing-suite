@@ -16,6 +16,8 @@ Build a stable API testing project that works in local and CI.
 - API documentation endpoints (OpenAPI/Swagger/ReDoc)
 - Docker runtime (`web` + `db`)
 - Postman and Newman automation
+- Data-driven API testing with CSV and JSON files
+- Concurrent Newman data-driven run (2 users)
 - Pytest automation (unit, functional, integration)
 - Playwright E2E for Django Admin UI (JavaScript + POM)
 - Locust performance testing for API load
@@ -73,9 +75,10 @@ Build a stable API testing project that works in local and CI.
 - Negative/security requirements -> folders D-E
 - Contract requirements -> folder F
 - Performance smoke -> folder G
-- Data-driven requirement -> folder H + data file
+- Data-driven requirement -> folder H + `postman/data/products.csv` (default) and `postman/data/products.json` (optional)
+- Concurrent data-run requirement -> `newman/run_data_concurrent.sh` + `npm run test:api:data:concurrent`
 - Backend/unit/integration requirement -> pytest suite in `tests/`
 - API documentation requirement -> `/api/schema/`, `/api/docs/swagger/`, `/api/docs/redoc/`
 - Admin UI E2E requirement -> Playwright JS POM in `tests/e2e/`
-- API performance requirement -> Locust in `performance/locustfile.py`
+- API performance requirement -> Locust in `performance/locustfile.py` including CSV import/download checks
 - CI/report requirement -> workflow + reports

@@ -28,6 +28,7 @@
 - Error contract is `detail` or field arrays
 - Performance smoke thresholds pass
 - Data-driven create passes for all rows
+- Data-driven create + download validation passes for all rows
 - Unit serializer validation checks pass
 - Integration auth + DB + CRUD flow passes
 - Admin UI E2E passes (dashboard, product CRUD, user search)
@@ -56,11 +57,14 @@
 - Or field error arrays (`{"field": ["..."]}`)
 
 ## Data-Driven Design
-- File: `postman/data/products.json`
+- Default file: `postman/data/products.csv`
+- Optional file: `postman/data/products.json`
 - 5 payload rows
 - Request uses `{{name}}` and `{{price}}`
 - Save created IDs in `createdIds`
 - Save last ID in `lastCreatedProductId`
+- Save imported names in `importedNames`
+- Download request validates created product by `lastCreatedProductId`
 
 ## Playwright E2E Design (JavaScript POM)
 - Spec file: `tests/e2e/admin.spec.js`
@@ -82,6 +86,7 @@
   - health
   - products list
   - create/patch/delete product flow
+  - CSV import/create + download validation flow
 - Token handling:
   - login on start
   - refresh on 401
@@ -91,6 +96,8 @@
   - CSV stats history
 - Gate:
   - fail when aggregated failure ratio is above threshold
+- UI mode:
+  - `docker compose exec web locust -f performance/locustfile.py --host http://localhost:8000 --web-port 8089`
 
 ## Automation Design
 - Baseline run uses Postman folders A-G

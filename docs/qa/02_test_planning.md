@@ -45,13 +45,15 @@
 - `npm run e2e:admin` passes
 - `npm run test:api` passes
 - `npm run test:api:data` passes
+- `npm run test:api:data:concurrent` passes
 - `npm run test:api:load` passes
 - `npm run test:perf:locust:quick` passes
+- `npm run test:perf:locust:data:2` passes
 - Reports are generated
 
 ## Deliverables
 - Postman collection and environment
-- Data file for iterations
+- Data files for iterations (`products.csv` and `products.json`)
 - Newman scripts
 - pytest suite and pytest config
 - Playwright JS POM suite
@@ -65,10 +67,11 @@
 3. Run Playwright admin E2E suite
 4. Run baseline Newman suite (A-G)
 5. Run data-driven suite (H)
-6. Run load smoke (Newman)
-7. Run Locust performance test
-8. Review reports
-9. Log findings and final status
+6. Run concurrent data-driven suite (2 users)
+7. Run load smoke (Newman)
+8. Run Locust performance tests
+9. Review reports
+10. Log findings and final status
 
 ## Severity Levels
 - Critical: service down, auth bypass

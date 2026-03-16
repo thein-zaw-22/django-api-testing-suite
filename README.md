@@ -11,7 +11,7 @@ This repository is for API testing with Django, DRF, Postman, and Newman.
 - Postman collection + environment
 - Newman automation with HTML and JUnit reports
 - GitHub Actions CI workflow
-- Data-driven API testing with JSON data file
+- Data-driven API testing with CSV and JSON data files
 - Load smoke script with threshold check
 - Pytest test suite (unit, functional, integration)
 - Playwright E2E tests for Django Admin UI

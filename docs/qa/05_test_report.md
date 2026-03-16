@@ -34,8 +34,13 @@ Overall result: **PASS**
 
 ### Data-Driven Suite (H)
 - Iterations: 5
-- Requests: 10
-- Assertions: 20
+- Requests: 15
+- Assertions: 35
+- Failures: 0
+
+### Data-Driven Concurrent Suite
+- Concurrent users: 2
+- Reports: `data-driven-user1.html/.xml`, `data-driven-user2.html/.xml`
 - Failures: 0
 
 ### Load Smoke (Newman)
@@ -48,7 +53,7 @@ Overall result: **PASS**
 
 ### Performance Run (Locust)
 - User model: authenticated API user
-- Main paths: health, product list, create/patch/delete
+- Main paths: health, product list, create/patch/delete, CSV create/download
 - Output: HTML + CSV stats
 - Pass condition: failure ratio <= threshold
 
