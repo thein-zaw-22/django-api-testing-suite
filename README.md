@@ -1,6 +1,6 @@
 # Django API Testing Suite
 
-This repository is for API testing with Django, DRF, Postman, and Newman.
+This repository is for API testing with Django, DRF, Postman, and Newman, Locust.
 
 ## What is included
 - Django + Django REST Framework API
