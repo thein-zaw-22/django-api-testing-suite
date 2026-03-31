@@ -83,7 +83,7 @@ npm run test:api:load
 ```
 Result:
 - Iterations: 10 (default)
-- Average response time: see `reports/load_smoke.json`
+- Average response time: see `reports/load_smoke.json` for the latest run value
 - Threshold: 300ms
 - Failed: 0
 - Status: PASS

@@ -48,7 +48,7 @@ Overall result: **PASS**
 - Iterations: 10
 - Requests: 30
 - Assertions: 50
-- Average response time: 48.53ms
+- Average response time: see `reports/load_smoke.json` for the latest run value
 - Threshold: 300ms
 - Failures: 0
 
