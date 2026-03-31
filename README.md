@@ -1,6 +1,6 @@
 # Django API Testing Suite
 
-This repository is for API testing with Django, DRF, Postman, and Newman, Locust.
+This repository is for API testing with Django, DRF, Postman, Newman, Playwright, pytest, and Locust.
 
 ## What is included
 - Django + Django REST Framework API
@@ -10,7 +10,7 @@ This repository is for API testing with Django, DRF, Postman, and Newman, Locust
 - Product CRUD API with Bearer token protection
 - Postman collection + environment
 - Newman automation with HTML and JUnit reports
-- GitHub Actions CI workflow
+- GitHub Actions CI workflow for pytest, Playwright, Newman, and Locust
 - Data-driven API testing with CSV and JSON data files
 - Load smoke script with threshold check
 - Pytest test suite (unit, functional, integration)
@@ -452,7 +452,7 @@ CI flow:
 10. Run Playwright admin E2E
 11. Run Newman API tests
 12. Run Locust quick performance test
-13. Upload report artifacts (pytest/newman/playwright/locust)
+13. Upload test reports and artifacts
 14. Print Docker logs on failure
 15. Shutdown containers
 
