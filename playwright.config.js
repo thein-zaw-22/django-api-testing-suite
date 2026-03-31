@@ -1,6 +1,6 @@
 const { defineConfig, devices } = require('@playwright/test');
 
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8000';
+const BASE_URL = process.env.BASE_URL || 'http://localhost:8001';
 
 module.exports = defineConfig({
   testDir: './tests/e2e',

@@ -49,18 +49,18 @@ docker compose up --build
 ```
 
 API URL:
-- `http://localhost:8000`
+- `http://localhost:8001`
 
 Health check:
-- `GET http://localhost:8000/api/health`
+- `GET http://localhost:8001/api/health`
 
 API documentation:
-- Swagger UI: `http://localhost:8000/api/docs/swagger/`
-- ReDoc: `http://localhost:8000/api/docs/redoc/`
-- OpenAPI schema JSON: `http://localhost:8000/api/schema/`
+- Swagger UI: `http://localhost:8001/api/docs/swagger/`
+- ReDoc: `http://localhost:8001/api/docs/redoc/`
+- OpenAPI schema JSON: `http://localhost:8001/api/schema/`
 
 Admin UI:
-- Django Admin: `http://localhost:8000/admin/`
+- Django Admin: `http://localhost:8001/admin/`
 
 ### Docker Compose quick commands
 Build only:
@@ -143,7 +143,7 @@ docker compose restart
 Default admin credentials from `.env`:
 - Username: `admin`
 - Password: `admin123`
-- URL: `http://localhost:8000/admin/`
+- URL: `http://localhost:8001/admin/`
 
 You can change admin credentials with:
 - `ADMIN_USERNAME`
@@ -192,9 +192,9 @@ Error format (DRF style):
 This project auto-generates OpenAPI docs from DRF views.
 
 Open these URLs after server start:
-- Swagger UI: `http://localhost:8000/api/docs/swagger/`
-- ReDoc: `http://localhost:8000/api/docs/redoc/`
-- Schema JSON: `http://localhost:8000/api/schema/`
+- Swagger UI: `http://localhost:8001/api/docs/swagger/`
+- ReDoc: `http://localhost:8001/api/docs/redoc/`
+- Schema JSON: `http://localhost:8001/api/schema/`
 
 How QA can use it:
 - See all endpoints in one place
@@ -408,6 +408,10 @@ Locust UI mode (open `http://localhost:8089`):
 docker compose exec web locust -f performance/locustfile.py --host http://localhost:8000 --web-port 8089
 ```
 
+Note:
+- Local browser access to the Django app uses `http://localhost:8001`
+- The Locust command above runs inside the `web` container, so it still targets `http://localhost:8000` internally
+
 Arguments:
 1. users
 2. spawn rate
@@ -429,7 +433,7 @@ Locust reports:
 ## 9) CI pipeline (GitHub Actions)
 
 Workflow file:
-- `.github/workflows/newman.yml`
+- `.github/workflows/ci.yml`
 
 Triggers:
 - `push`
@@ -447,13 +451,14 @@ CI flow:
 9. Install Playwright browser
 10. Run Playwright admin E2E
 11. Run Newman API tests
-12. Upload report artifacts (pytest/newman/playwright)
-13. Print Docker logs on failure
-14. Shutdown containers
+12. Run Locust quick performance test
+13. Upload report artifacts (pytest/newman/playwright/locust)
+14. Print Docker logs on failure
+15. Shutdown containers
 
 ## 10) Troubleshooting
 
-### Port 8000 already used
+### Port 8001 already used
 - Stop that process or change port mapping in `docker-compose.yml`.
 
 ### Local Postgres already using 5432
@@ -552,7 +557,7 @@ repo-root/
     admin_e2e_guide.md
   output/playwright/
   reports/
-  .github/workflows/newman.yml
+  .github/workflows/ci.yml
   pytest.ini
   tests/
   docs/qa/

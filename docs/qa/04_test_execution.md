@@ -8,7 +8,7 @@
 ## Build Under Test
 - Branch: main
 - Runtime: Docker Compose
-- Base URL: `http://localhost:8000`
+- Base URL: `http://localhost:8001`
 
 ## Pre-Run Checklist
 - [x] `.env` created

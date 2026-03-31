@@ -29,7 +29,7 @@ Build a stable API testing project that works in local and CI.
 - Full penetration testing
 
 ## Main Requirements
-- API base URL: `http://localhost:8000`
+- API base URL: `http://localhost:8001`
 - Auth endpoints:
   - `POST /api/auth/login`
   - `POST /api/auth/refresh`

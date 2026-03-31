@@ -97,7 +97,7 @@
 - Gate:
   - fail when aggregated failure ratio is above threshold
 - UI mode:
-  - `docker compose exec web locust -f performance/locustfile.py --host http://localhost:8000 --web-port 8089`
+  - `docker compose exec web locust -f performance/locustfile.py --host http://localhost:8000 --web-port 8089` (container-internal app port)
 
 ## Automation Design
 - Baseline run uses Postman folders A-G

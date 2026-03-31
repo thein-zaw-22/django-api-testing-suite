@@ -65,7 +65,7 @@ npm run e2e:report
 ```
 
 ## Environment Variables
-- `BASE_URL` (default: `http://localhost:8000`)
+- `BASE_URL` (default: `http://localhost:8001`)
 - `ADMIN_USERNAME` (default: `admin`)
 - `ADMIN_PASSWORD` (default: `admin123`)
 

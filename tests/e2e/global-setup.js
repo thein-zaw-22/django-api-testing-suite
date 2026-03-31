@@ -4,7 +4,7 @@ const { chromium } = require('@playwright/test');
 const { LoginPage } = require('./pages/login.page');
 
 module.exports = async () => {
-  const baseURL = process.env.BASE_URL || 'http://localhost:8000';
+  const baseURL = process.env.BASE_URL || 'http://localhost:8001';
   const username = process.env.ADMIN_USERNAME || 'admin';
   const password = process.env.ADMIN_PASSWORD || 'admin123';
 
