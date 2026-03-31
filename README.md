@@ -256,6 +256,11 @@ Run baseline suite (folders A-G):
 npm run test:api
 ```
 
+Run smoke suite used by `wip` CI (folders A-C):
+```bash
+npm run test:api:smoke
+```
+
 Run data-driven suite (folder H):
 ```bash
 npm run test:api:data
@@ -436,25 +441,73 @@ Workflow file:
 - `.github/workflows/ci.yml`
 
 Triggers:
-- `push`
-- `pull_request`
+- `push` to `wip`, `stag`, and `main`
+- `pull_request` targeting `wip`, `stag`, and `main`
 
-CI flow:
+Branch strategy:
+- `wip`: fast validation branch
+- `stag`: full regression branch
+- `main`: protected release branch
+
+Recommended flow:
+1. Push working changes to `wip`
+2. CI runs fast checks only
+3. Open PR from `wip` to `stag`
+4. CI runs the full regression suite
+5. Merge to `stag` only when all tests pass
+6. Open PR from `stag` to `main`
+7. CI runs the full regression suite again for release safety
+8. Merge to `main` only when all checks pass and review is complete
+
+`wip` CI flow:
 1. Checkout code
-2. Setup Docker Buildx
-3. Build web image with cache
-4. Start docker compose services
-5. Wait for `/api/health`
-6. Ensure demo user + seed data
-7. Run `pytest` with coverage
-8. Install Node dependencies
-9. Install Playwright browser
-10. Run Playwright admin E2E
-11. Run Newman API tests
-12. Run Locust quick performance test
-13. Upload test reports and artifacts
+2. Build and start Docker services
+3. Wait for `/api/health`
+4. Ensure demo user + seed data
+5. Run `pytest -m "unit or integration"`
+6. Run Newman smoke suite (`A`, `B`, `C`)
+7. Upload WIP artifacts
+
+`stag` and `main` CI flow:
+1. Checkout code
+2. Build and start Docker services
+3. Wait for `/api/health`
+4. Ensure demo user + seed data
+5. Run full `pytest` with coverage
+6. Run Playwright admin E2E
+7. Run Newman baseline suite
+8. Run Newman data-driven suite
+9. Run concurrent Newman data-driven suite
+10. Run Newman load smoke
+11. Run Locust quick performance test
+12. Run Locust CSV performance test
+13. Upload full test reports and artifacts
 14. Print Docker logs on failure
 15. Shutdown containers
+
+Recommended branch protection:
+1. Protect `main` from direct pushes
+2. Protect `stag` from direct pushes
+3. Require PR review before merge to `stag` and `main`
+4. Require status checks to pass before merge
+5. Optionally require squash merge to keep history clean
+
+GitHub branch protection setup:
+1. Open your GitHub repository
+2. Go to `Settings` -> `Branches`
+3. Click `Add branch protection rule`
+4. Add rule for `stag`
+5. Enable:
+   - `Require a pull request before merging`
+   - `Require approvals`
+   - `Require status checks to pass before merging`
+   - Select the `CI / Stag/Main Full Regression` check
+   - `Block force pushes`
+   - `Do not allow bypassing the above settings` if your team wants strict control
+6. Add another rule for `main`
+7. Enable the same options for `main`
+8. Optional: add a lighter rule for `wip`
+9. For `wip`, you can require the `CI / WIP Validation` check if you want to keep shared work stable
 
 ## 10) Troubleshooting
 

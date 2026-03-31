@@ -28,8 +28,15 @@
 
 ## Environment
 - Local: Docker Compose (`web`, `db`)
-- CI: GitHub Actions (Ubuntu runner)
+- CI: GitHub Actions (Ubuntu runner, branch-based pipeline)
 - Tools: Postman, Newman, Pytest, Playwright, Locust
+
+## Branch Pipeline Strategy
+- `wip` branch: fast validation only
+- `stag` branch: full regression gate
+- `main` branch: protected release gate
+- PR from `wip` to `stag`: full regression before merge
+- PR from `stag` to `main`: full regression before release merge
 
 ## Entry Criteria
 - `.env` is ready
@@ -63,15 +70,16 @@
 
 ## Execution Strategy
 1. Start environment
-2. Run pytest suite (unit + functional + integration)
-3. Run Playwright admin E2E suite
-4. Run baseline Newman suite (A-G)
-5. Run data-driven suite (H)
-6. Run concurrent data-driven suite (2 users)
-7. Run load smoke (Newman)
-8. Run Locust performance tests
-9. Review reports
-10. Log findings and final status
+2. In `wip`, run unit + integration + API smoke
+3. In `stag`, run full pytest suite
+4. In `stag`, run Playwright admin E2E suite
+5. In `stag`, run baseline Newman suite (A-G)
+6. In `stag`, run data-driven suite (H)
+7. In `stag`, run concurrent data-driven suite (2 users)
+8. In `stag`, run load smoke (Newman)
+9. In `stag`, run Locust performance tests
+10. Review reports
+11. Log findings and final status
 
 ## Severity Levels
 - Critical: service down, auth bypass

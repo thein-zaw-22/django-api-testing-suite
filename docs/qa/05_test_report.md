@@ -6,6 +6,7 @@ This test cycle is complete.
 Overall result: **PASS**
 
 ## Scope Covered
+- Branch-based CI flow (`wip` fast validation, `stag` full regression)
 - Pytest unit tests
 - Functional API tests
 - Negative tests
